@@ -40,8 +40,9 @@ Drive a real Firefox through Marionette with an empty profile: `--marionette --h
 
 - `assets/icon.png` the original icon: a sewing button (a pun on "Buttons") whose three stitches read as a sort symbol. Designed with ChatGPT, then redrawn with true circles and thicker stitches. `src/icons/` are the exported sizes; the 16px one is drawn separately, without the holes and with indigo lines. No YouTube logo, play symbol or red
 - `lp/` the landing page (Next.js + next-intl, Vercel project root). Not based on the other piro0919 landing pages
-  - Composition follows pockettube.io: text left and picture right, a large screen to try, three steps, questions, a dark closing panel. The before/after picture at the top follows dearrow.ajay.app
-  - The demo is drawn, not captured: a made-up channel about buttons, with YouTube's measured chip sizes. No YouTube logo and nobody else's thumbnails
+  - One short column, kept small on purpose: the first version (hero, demo, steps, questions, closing panel) was turned down as too much for a one-feature add-on. Do not add sections back
+  - Composition follows dearrow.ajay.app: icon and name, one paragraph, the before/after picture, the download
+  - The before/after picture is drawn, not captured, with YouTube's measured chip sizes. No YouTube logo
   - The download button reads the newest entry of `lp/public/updates.json`
   - Switch languages with next-intl's `Link`: a plain link to `/` bounces back to the language stored in the cookie
 - `scripts/release.mjs` AMO unlisted signing. It talks to the AMO API directly because `web-ext sign` intermittently returns `Unknown JWT iss`

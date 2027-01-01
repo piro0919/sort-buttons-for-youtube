@@ -16,7 +16,7 @@ const notoJp = Noto_Sans_JP({
   display: "swap",
   preload: false,
   variable: "--font-noto-jp",
-  weight: ["400", "500", "800"],
+  weight: ["400", "500", "700"],
 });
 
 export function generateStaticParams(): { locale: string }[] {

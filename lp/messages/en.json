@@ -3,69 +3,21 @@
     "title": "Sort Buttons for YouTube",
     "description": "A Firefox extension that shows Latest, Popular and Oldest as buttons side by side on YouTube channels, instead of a dropdown."
   },
-  "Hero": {
-    "label": "Firefox extension for YouTube",
-    "title": "Sort a channel\n<em>in one click</em>",
+  "Page": {
     "description": "Some YouTube channels fold Latest, Popular and Oldest into a dropdown. This extension puts them back as buttons, side by side.",
-    "note": "Free · Open source · Firefox 140+"
+    "requirement": "Free, for Firefox 140 or later on a computer",
+    "install": "Open the downloaded .xpi file with Firefox and choose Add. Updates arrive automatically.",
+    "channels": "Only channels where YouTube shows the dropdown change. Where we checked, those were channels with members-only videos.",
+    "data": "It runs only on www.youtube.com, collects nothing and sends nothing."
   },
   "Channel": {
     "before": "Without",
     "after": "With Sort Buttons",
-    "close": "Close the menu",
-    "name": "Button Box",
-    "home": "Home",
-    "videos": "Videos",
-    "playlists": "Playlists",
     "latest": "Latest",
     "popular": "Popular",
     "oldest": "Oldest",
     "members": "Members only",
-    "public": "Public",
-    "list": {
-      "jar": { "title": "What is in my button jar?", "meta": "1 day ago" },
-      "coat": { "title": "Four buttons for a winter coat", "meta": "18K views · 5 days ago" },
-      "spools": { "title": "Which thread should you use?", "meta": "9K views · 2 weeks ago" },
-      "tray": { "title": "Sorting buttons by size", "meta": "1 month ago" },
-      "shirt": { "title": "Fix a shirt in five minutes", "meta": "210K views · 1 year ago" },
-      "sewing": { "title": "How to sew on a button", "meta": "1.2M views · 3 years ago" }
-    }
-  },
-  "Demo": {
-    "title": "Press the buttons",
-    "description": "Switch the extension off and on, and sort the same channel both ways."
-  },
-  "Steps": {
-    "title": "Install in three steps",
-    "download": { "title": "Download", "body": "Get the .xpi file with Firefox." },
-    "open": { "title": "Add it to Firefox", "body": "Open the file with Firefox and choose Add." },
-    "use": { "title": "Open a channel", "body": "The buttons are there. Updates arrive automatically." }
-  },
-  "Questions": {
-    "title": "Questions & answers",
-    "channels": {
-      "q": "Which channels does it change?",
-      "a": "Channels where YouTube shows the dropdown. Where we checked, those were channels with members-only videos. Channels that already have buttons stay as they are."
-    },
-    "look": {
-      "q": "Does it fit the dark theme and my language?",
-      "a": "Yes. It uses YouTube's own buttons, so the theme and the language follow YouTube."
-    },
-    "data": {
-      "q": "What happens to my data?",
-      "a": "Nothing. The extension runs only on www.youtube.com, collects nothing and sends nothing."
-    },
-    "change": {
-      "q": "What if YouTube changes its page?",
-      "a": "If the extension does not recognize the dropdown, it leaves it alone, and you can keep using it as before."
-    },
-    "browsers": {
-      "q": "Is there a version for Chrome?",
-      "a": "No, it is for Firefox 140 or later on a computer."
-    }
-  },
-  "Closing": {
-    "title": "Latest. Popular. Oldest. One click each."
+    "public": "Public"
   },
   "Common": {
     "download": "Download for Firefox",
