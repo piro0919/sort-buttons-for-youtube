@@ -1,7 +1,13 @@
 {
   "addons": {
     "sort-buttons-for-youtube@piro0919": {
-      "updates": []
+      "updates": [
+        {
+          "version": "0.1.0",
+          "update_link": "https://github.com/piro0919/sort-buttons-for-youtube/releases/download/v0.1.0/sort-buttons-for-youtube-0.1.0.xpi",
+          "update_hash": "sha256:3ae93967167f171d63ae536b7a695ec7d6fb7f9f478fe85ae04535c11efc5283"
+        }
+      ]
     }
   }
 }

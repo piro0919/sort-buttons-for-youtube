@@ -51,12 +51,14 @@ Drive a real Firefox through Marionette with an empty profile: `--marionette --h
 
 The add-on ID is `sort-buttons-for-youtube@piro0919` and can never change once signed.
 
-Not released yet. The icon and the landing page are shown to the user before anything is published or signed.
+0.1.0 was released on 2027-01-02. It was submitted on the AMO developer hub by hand, without API keys.
 
 1. Bump `version` in `src/manifest.json` (AMO never accepts the same version twice)
 2. `AMO_JWT_ISSUER=... AMO_JWT_SECRET=... node scripts/release.mjs` — builds, signs, saves the `.xpi` in `web-ext-artifacts/`, and appends the version to `lp/public/updates.json`
 3. `gh release create vX.Y.Z web-ext-artifacts/sort-buttons-for-youtube-X.Y.Z.xpi`
 4. Commit and push. The landing page deploy publishes `https://sort-buttons-for-youtube.kkweb.io/updates.json`, which installed copies poll through `update_url`
+
+Without API keys, step 2 can be done on the site: `pnpm build`, `pnpm exec web-ext build --source-dir dist --overwrite-dest`, upload the zip at `https://addons.mozilla.org/developers/addon/submit/distribution` as "On your own" (for a later version, "Upload New Version" on the add-on's page), answer "yes" to the source code question because esbuild bundles the code, and attach `git archive` of the repository. Approval took a few minutes. Then compute `update_hash` from the downloaded `.xpi` the way `scripts/release.mjs` does.
 
 `update_link` points at the GitHub release asset, so do step 3 before step 4. Never hand-edit `update_hash`.
 
