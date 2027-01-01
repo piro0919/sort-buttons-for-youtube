@@ -12,13 +12,12 @@ export function generateStaticParams(): { locale: string }[] {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+/* Shown at 176px in the kk-web list and around 500px on X cards. At that
+   size only the icon, the name and one line survive, so the name is the largest */
 /* Every character here has to be in the font in assets/. */
 const COPY = {
-  en: { lines: ["Sort a channel", "in one click"], chips: ["Latest", "Popular", "Oldest"] },
-  ja: {
-    lines: ["動画の並べ替えを", "ワンクリックで"],
-    chips: ["新しい順", "人気の動画", "古い順"],
-  },
+  en: ["Sort a channel", "in one click"],
+  ja: ["動画の並べ替えを", "ワンクリックで"],
 };
 
 export default async function OgImage({
@@ -27,7 +26,7 @@ export default async function OgImage({
   params: Promise<{ locale: string }>;
 }): Promise<ImageResponse> {
   const { locale } = await params;
-  const { chips, lines } = locale === "ja" ? COPY.ja : COPY.en;
+  const lines = locale === "ja" ? COPY.ja : COPY.en;
   const [icon, font] = await Promise.all([
     readFile(join(process.cwd(), "public/icon-512.png")),
     readFile(join(process.cwd(), "assets/NotoSansJP-ExtraBold-subset.ttf")),
@@ -48,28 +47,30 @@ export default async function OgImage({
       }}
     >
       <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ color: "#fcaecb", fontSize: 32, marginBottom: 22 }}>
-          Sort Buttons for YouTube
+        {/* The name is too long for one line at this size, so it breaks before "for" */}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            fontSize: 92,
+            lineHeight: 1.1,
+          }}
+        >
+          <div>Sort Buttons</div>
+          <div>for YouTube</div>
         </div>
-        {lines.map((line) => (
-          <div key={line} style={{ fontSize: 78, lineHeight: 1.2 }}>
-            {line}
-          </div>
-        ))}
-        <div style={{ display: "flex", gap: 16, marginTop: 44 }}>
-          {chips.map((chip, index) => (
-            <div
-              key={chip}
-              style={{
-                background: index === 0 ? "#fcaecb" : "#45398f",
-                borderRadius: 16,
-                color: index === 0 ? "#262060" : "#fff",
-                fontSize: 34,
-                padding: "12px 26px",
-              }}
-            >
-              {chip}
-            </div>
+        <div
+          style={{
+            color: "#fcaecb",
+            display: "flex",
+            flexDirection: "column",
+            fontSize: 42,
+            lineHeight: 1.4,
+            marginTop: 28,
+          }}
+        >
+          {lines.map((line) => (
+            <div key={line}>{line}</div>
           ))}
         </div>
       </div>
