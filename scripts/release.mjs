@@ -127,7 +127,9 @@ if (created.status === 404) {
     headers: { "Content-Type": "application/json" },
     method: "PUT",
   });
-  version = (await created.json()).version ?? {};
+  const body = await created.json();
+
+  version = created.ok ? body.version : body;
 }
 
 if (!created.ok) throw new Error(`Version creation failed: ${JSON.stringify(version)}`);
@@ -144,7 +146,11 @@ const url = await poll("signing", 40, 10000, async () => {
 });
 const out = path.join(artifacts, `sort-buttons-for-youtube-${VERSION}.xpi`);
 
-const signed = Buffer.from(await (await api(url)).arrayBuffer());
+const download = await api(url);
+
+if (!download.ok) throw new Error(`Download failed: ${download.status}`);
+
+const signed = Buffer.from(await download.arrayBuffer());
 
 fs.writeFileSync(out, signed);
 console.log(`signed: ${out}`);
