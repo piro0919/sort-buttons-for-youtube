@@ -41,7 +41,7 @@ const SCENES = {
       <rect fill={LILAC} height="90" width="160" />
       <Button color={CREAM} r={32} x={80} y={45} />
       <path d="M72.3 37.3 87.7 52.7M87.7 37.3 72.3 52.7" stroke={ROSE} strokeWidth="5" />
-      <path d="M104 64 148 82" stroke={INDIGO} strokeLinecap="round" strokeWidth="3" />
+      <path d="M104 26 148 8" stroke={INDIGO} strokeLinecap="round" strokeWidth="3" />
     </>
   ),
   /* A tray of buttons, sorted by size. */

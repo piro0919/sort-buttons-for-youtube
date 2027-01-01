@@ -68,7 +68,7 @@ export default async function Page({
                   em: (chunks) => <span className="text-rose">{chunks}</span>,
                 })}
               </h1>
-              <p className="mt-6 max-w-lg text-lg text-soft leading-relaxed">
+              <p className="mt-6 max-w-lg whitespace-pre-line text-lg text-soft leading-relaxed">
                 {t("Hero.description")}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">

@@ -14,13 +14,13 @@ type Sort = (typeof SORTS)[number];
 type Filter = (typeof FILTERS)[number];
 
 /** Newest first. */
-const VIDEOS: { members?: boolean; scene: Scene; views: number }[] = [
-  { members: true, scene: "jar", views: 1 },
-  { scene: "coat", views: 3 },
-  { scene: "spools", views: 2 },
-  { members: true, scene: "tray", views: 4 },
-  { scene: "shirt", views: 5 },
-  { scene: "sewing", views: 6 },
+const VIDEOS: { length: string; members?: boolean; scene: Scene; views: number }[] = [
+  { length: "12:08", members: true, scene: "jar", views: 1 },
+  { length: "8:41", scene: "coat", views: 3 },
+  { length: "15:27", scene: "spools", views: 2 },
+  { length: "31:50", members: true, scene: "tray", views: 4 },
+  { length: "4:56", scene: "shirt", views: 5 },
+  { length: "6:13", scene: "sewing", views: 6 },
 ];
 
 const ORDER: Record<Sort, typeof VIDEOS> = {
@@ -140,9 +140,14 @@ export function Demo(): ReactNode {
           </div>
 
           <ul className="mt-4 grid min-h-[430px] grid-cols-2 content-start gap-x-3 gap-y-5 sm:mt-6 sm:min-h-[520px] sm:grid-cols-3 sm:gap-x-4 sm:gap-y-8">
-            {videos.map(({ members, scene }) => (
+            {videos.map(({ length, members, scene }) => (
               <li key={scene}>
-                <Thumbnail scene={scene} />
+                <div className="relative">
+                  <Thumbnail scene={scene} />
+                  <span className="absolute right-1 bottom-1 rounded bg-black/75 px-1 py-0.5 font-medium text-[10px] text-white leading-none sm:right-2 sm:bottom-2 sm:text-xs">
+                    {length}
+                  </span>
+                </div>
                 <p className="mt-2 font-medium text-[13px] leading-snug sm:mt-3 sm:text-base">
                   {t(`list.${scene}.title`)}
                 </p>
