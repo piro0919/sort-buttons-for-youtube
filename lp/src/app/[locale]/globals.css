@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Indigo, pink and cream come from the icon. */
+@theme inline {
+  --color-ink: #262060;
+  --color-deep: #1b1548;
+  --color-soft: #5d5884;
+  --color-line: #e6e2f1;
+  --color-tint: #f8f5fc;
+  --color-pink: #fcaecb;
+  --color-rose: #d4286f;
+  --color-cream: #fffff0;
+  --font-sans: var(--font-figtree), var(--font-noto-jp), "Hiragino Sans", sans-serif;
+  /* The demo imitates YouTube, which uses Roboto. */
+  --font-page: Roboto, Arial, var(--font-noto-jp), "Hiragino Sans", sans-serif;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  /* Breaks Japanese between phrases, where the browser supports it. */
+  word-break: auto-phrase;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-rose);
+  outline-offset: 3px;
+}
+
+.hero {
+  background:
+    radial-gradient(760px 480px at 0% 0%, #ffe3ed 0%, transparent 70%),
+    radial-gradient(760px 480px at 100% 0%, #e5e0ff 0%, transparent 70%), #fff;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}

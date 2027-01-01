@@ -34,12 +34,30 @@ Drive a real Firefox through Marionette with an empty profile: `--marionette --h
 
 - `pnpm build` → `dist/`
 - `pnpm test`, `pnpm typecheck`, `pnpm lint` (web-ext lint on `dist/`)
+- In `lp/`: `pnpm lint`, `pnpm typecheck`, `pnpm build`
+
+## Layout
+
+- `assets/icon.png` the original icon: a sewing button (a pun on "Buttons") whose three stitches read as a sort symbol. Designed with ChatGPT, then redrawn with true circles and thicker stitches. `src/icons/` are the exported sizes; the 16px one is drawn separately, without the holes and with indigo lines. No YouTube logo, play symbol or red
+- `lp/` the landing page (Next.js + next-intl, Vercel project root). Not based on the other piro0919 landing pages
+  - Composition follows pockettube.io: text left and picture right, a large screen to try, three steps, questions, a dark closing panel. The before/after picture at the top follows dearrow.ajay.app
+  - The demo is drawn, not captured: a made-up channel about buttons, with YouTube's measured chip sizes. No YouTube logo and nobody else's thumbnails
+  - The download button reads the newest entry of `lp/public/updates.json`
+  - Switch languages with next-intl's `Link`: a plain link to `/` bounces back to the language stored in the cookie
+- `scripts/release.mjs` AMO unlisted signing. It talks to the AMO API directly because `web-ext sign` intermittently returns `Unknown JWT iss`
 
 ## Release
 
 The add-on ID is `sort-buttons-for-youtube@piro0919` and can never change once signed.
 
-Not released yet. Still to do: icon, landing page, `update_url` in the manifest, `scripts/release.mjs`, CI. The icon and the landing page are shown to the user before anything is published or signed.
+Not released yet. The icon and the landing page are shown to the user before anything is published or signed.
+
+1. Bump `version` in `src/manifest.json` (AMO never accepts the same version twice)
+2. `AMO_JWT_ISSUER=... AMO_JWT_SECRET=... node scripts/release.mjs` — builds, signs, saves the `.xpi` in `web-ext-artifacts/`, and appends the version to `lp/public/updates.json`
+3. `gh release create vX.Y.Z web-ext-artifacts/sort-buttons-for-youtube-X.Y.Z.xpi`
+4. Commit and push. The landing page deploy publishes `https://sort-buttons-for-youtube.kkweb.io/updates.json`, which installed copies poll through `update_url`
+
+`update_link` points at the GitHub release asset, so do step 3 before step 4. Never hand-edit `update_hash`.
 
 ## Conventions
 

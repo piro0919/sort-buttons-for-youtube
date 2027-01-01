@@ -6,6 +6,10 @@ YouTube folds the three into a dropdown on channels that have members-only video
 
 It asks for no extra permissions and sends nothing anywhere.
 
+## Install
+
+Download the signed `.xpi` from the [latest release](https://github.com/piro0919/sort-buttons-for-youtube/releases/latest) and open it in Firefox. Updates arrive automatically.
+
 ## Development
 
 ```sh

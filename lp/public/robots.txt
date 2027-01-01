@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://sort-buttons-for-youtube.kkweb.io
+
+# Sitemaps
+Sitemap: https://sort-buttons-for-youtube.kkweb.io/sitemap.xml

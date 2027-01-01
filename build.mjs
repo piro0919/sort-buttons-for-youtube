@@ -12,4 +12,6 @@ await build({
   target: "firefox140",
 });
 
-await cp("src/manifest.json", "dist/manifest.json");
+for (const file of ["manifest.json", "icons"]) {
+  await cp(`src/${file}`, `dist/${file}`, { recursive: true });
+}
